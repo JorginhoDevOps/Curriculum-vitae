@@ -1,0 +1,706 @@
+/* =========================================================
+   HOJA DE VIDA WEB - Jorge Armando Moreno Vargas
+   Versión portafolio: carrusel, modo oscuro, impresión
+   (Las fuentes ahora se cargan con <link> en el index.html)
+   ========================================================= */
+
+/* 1. VARIABLES CSS
+   Todos los colores viven aquí. El modo oscuro solo redefine
+   estas variables: el resto del CSS no cambia. */
+:root {
+    color-scheme: light;
+
+    --fondo: #f4f2fb;
+    --tarjeta: #ffffff;
+    --tarjeta-suave: #faf9ff;
+    --texto: #3b3a52;
+    --titulo: #1e1b4b;
+    --enfasis: #4c1d95;
+    --borde: #e6e3f4;
+    --punto: #cfc9ea;
+
+    --acento: #7c3aed;
+    --acento-fuerte: #6d28d9;
+    --chip-fondo: #ede9fe;
+    --chip-texto: #5b21b6;
+
+    --pie-fondo: #1e1b4b;
+    --pie-texto: #d4d0ec;
+
+    --sombra: rgba(30, 27, 75, 0.08);
+    --sombra-fuerte: rgba(30, 27, 75, 0.16);
+
+    /* Degradado sacado del fondo morado de tu foto */
+    --degradado: linear-gradient(135deg, #0f0a2e 0%, #3b1d8f 55%, #7c3aed 100%);
+}
+
+/* Modo oscuro: el JavaScript pone data-tema="oscuro" en <html> */
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
+
+    --fondo: #0d0a1f;
+    --tarjeta: #181433;
+    --tarjeta-suave: #1e1a3d;
+    --texto: #cfcbe6;
+    --titulo: #ede9fe;
+    --enfasis: #c4b5fd;
+    --borde: #2c2656;
+    --punto: #4a4285;
+
+    --acento: #a78bfa;
+    --chip-fondo: rgba(167, 139, 250, 0.18);
+    --chip-texto: #ddd6fe;
+
+    --pie-fondo: #181433;
+    --pie-texto: #b9b4dc;
+
+    --sombra: rgba(0, 0, 0, 0.35);
+    --sombra-fuerte: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.65;
+    padding: 30px 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Anillo de enfoque visible para quien navega con teclado */
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 3px;
+}
+
+header, main, footer {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+/* ---------- PORTADA ---------- */
+header {
+    position: relative; /* para colocar el botón de tema en la esquina */
+    background: var(--degradado);
+    color: #ffffff;
+    text-align: center;
+    border-radius: 16px;
+    padding: 45px 25px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(59, 29, 143, 0.28);
+}
+
+.foto-perfil {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.85);
+    object-fit: cover;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.foto-perfil:hover {
+    transform: scale(1.05);
+}
+
+header h1 {
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.titulo-profesional {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ddd6fe;
+    margin-bottom: 10px;
+}
+
+.contacto {
+    font-size: 0.92rem;
+    opacity: 0.9;
+}
+
+/* Botón de modo claro/oscuro */
+.btn-tema {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-tema:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.08);
+}
+
+/* Botón de WhatsApp */
+.acciones {
+    margin-top: 18px;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25d366;
+    color: #06361b;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- TARJETAS DE SECCIONES ---------- */
+section {
+    background-color: var(--tarjeta);
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px var(--sombra);
+    border: 1px solid var(--borde);
+    /* opacity y translate: los usa la animación de aparición al hacer scroll */
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                background-color 0.3s ease, border-color 0.3s ease,
+                opacity 0.6s ease, translate 0.6s ease;
+}
+
+/* ARREGLO: la sección Habilidades ya no "salta" mientras usas el carrusel */
+section:not(#habilidades):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px var(--sombra-fuerte);
+}
+
+/* Estado inicial de la animación al hacer scroll (lo agrega el JS) */
+section.oculta {
+    opacity: 0;
+    translate: 0 24px;
+}
+
+section h2 {
+    color: var(--titulo);
+    font-size: 1.35rem;
+    border-bottom: 2px solid var(--acento);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+}
+
+section ul {
+    list-style: none;
+}
+
+section li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--borde);
+}
+
+section li:last-child {
+    border-bottom: none;
+}
+
+section strong {
+    color: var(--enfasis);
+}
+
+/* ---------- LÍNEA DE TIEMPO (EXPERIENCIA) ---------- */
+#experiencia li {
+    border-bottom: none;
+    border-left: 3px solid var(--acento);
+    padding: 6px 0 6px 16px;
+    margin-bottom: 12px;
+}
+
+#experiencia li:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- FILTRO DE HABILIDADES ---------- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chip {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    background: transparent;
+    color: var(--texto);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover {
+    border-color: var(--acento);
+}
+
+.chip.activo {
+    background-color: var(--acento-fuerte);
+    border-color: var(--acento-fuerte);
+    color: #ffffff;
+}
+
+/* ---------- CARRUSEL ---------- */
+.carrusel-contenedor {
+    position: relative;
+    padding: 10px 0 5px;
+}
+
+/* Se enfoca con Tab y se maneja con las flechas del teclado */
+.carrusel-contenedor:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.carrusel-pista {
+    position: relative;
+    height: 240px; /* valor de respaldo: el JS lo ajusta a la tarjeta más alta */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: pan-y; /* permite scroll vertical y deja el deslizar horizontal al JS */
+}
+
+.tarjeta-habilidad {
+    position: absolute;
+    width: 280px;
+    padding: 24px 22px;
+    border-radius: 16px;
+    background: var(--degradado);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 28px rgba(15, 10, 46, 0.35);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.6);
+    filter: blur(8px);
+    z-index: 0;
+    transition: transform 0.45s ease, opacity 0.45s ease, filter 0.45s ease;
+}
+
+.tarjeta-habilidad.activa {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+    z-index: 3;
+}
+
+.tarjeta-habilidad.anterior {
+    opacity: 0.65;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translateX(-240px) scale(0.8);
+    filter: blur(4px);
+    z-index: 2;
+}
+
+.tarjeta-habilidad.siguiente {
+    opacity: 0.65;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translateX(240px) scale(0.8);
+    filter: blur(4px);
+    z-index: 2;
+}
+
+.tarjeta-habilidad h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin: 12px 0 8px;
+}
+
+.tarjeta-habilidad p {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+.tipo {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+.tipo.tecnica {
+    background-color: rgba(167, 139, 250, 0.35);
+    color: #ede9fe;
+    border: 1px solid rgba(196, 181, 253, 0.45);
+}
+
+.tipo.blanda {
+    background-color: rgba(244, 114, 182, 0.25);
+    color: #fce7f3;
+    border: 1px solid rgba(249, 168, 212, 0.45);
+}
+
+/* Flechas + botón de pausa */
+.carrusel-controles {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.carrusel-controles button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #3b1d8f, #7c3aed);
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(59, 29, 143, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carrusel-controles button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.45);
+}
+
+.carrusel-controles .btn-pausa {
+    font-size: 0.8rem;
+}
+
+/* Puntitos indicadores */
+.carrusel-puntos {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.punto {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--punto);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Área de toque más grande que el punto visible */
+.punto::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+
+.punto:hover {
+    background-color: var(--acento);
+}
+
+.punto.activo {
+    width: 26px;
+    background-color: var(--acento-fuerte);
+}
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- PROYECTOS (TARJETAS) ---------- */
+.proyectos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.proyecto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background-color: var(--tarjeta-suave);
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+}
+
+.proyecto:hover {
+    transform: translateY(-3px);
+    border-color: var(--acento);
+}
+
+.proyecto h3 {
+    color: var(--titulo);
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+
+.proyecto p {
+    font-size: 0.92rem;
+    flex: 1; /* empuja los tags y el enlace al fondo de la tarjeta */
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tags li {
+    border: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--chip-fondo);
+    color: var(--chip-texto);
+}
+
+.enlace-proyecto {
+    align-self: flex-start;
+    color: var(--acento);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+}
+
+.enlace-proyecto:hover {
+    text-decoration: underline;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+footer {
+    text-align: center;
+    background-color: var(--pie-fondo);
+    color: var(--pie-texto);
+    border-radius: 16px;
+    padding: 24px 20px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+footer p:first-child {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+footer a {
+    display: inline-block;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+footer a:hover {
+    background-color: var(--acento-fuerte);
+    transform: translateY(-2px);
+}
+
+/* ---------- CELULARES ---------- */
+@media (max-width: 600px) {
+    section {
+        padding: 24px 20px;
+    }
+    .tarjeta-habilidad {
+        width: 230px;
+    }
+    .tarjeta-habilidad.anterior {
+        transform: translateX(-140px) scale(0.75);
+    }
+    .tarjeta-habilidad.siguiente {
+        transform: translateX(140px) scale(0.75);
+    }
+}
+
+/* ---------- PERSONAS QUE PREFIEREN MENOS MOVIMIENTO ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- IMPRESIÓN / GUARDAR COMO PDF ----------
+   Los navegadores no imprimen fondos por defecto, así que se usa
+   texto negro sobre blanco y el carrusel se vuelve una lista. */
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    header {
+        background: none;
+        color: #000000;
+        box-shadow: none;
+        border-bottom: 2px solid #000000;
+        border-radius: 0;
+        padding: 0 0 12px;
+        margin-bottom: 14px;
+    }
+
+    .titulo-profesional {
+        color: #000000;
+    }
+
+    .foto-perfil {
+        width: 100px;
+        height: 100px;
+        border-color: #000000;
+        box-shadow: none;
+    }
+
+    .btn-tema,
+    .acciones,
+    .filtros,
+    .carrusel-controles,
+    .carrusel-puntos {
+        display: none !important;
+    }
+
+    section {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 8px 0;
+        margin-bottom: 8px;
+        break-inside: avoid;
+        opacity: 1 !important;
+        translate: none !important;
+        transform: none !important;
+        background: none;
+    }
+
+    section h2,
+    section strong,
+    .proyecto h3 {
+        color: #000000;
+    }
+
+    .carrusel-pista {
+        height: auto !important;
+        display: block;
+        overflow: visible;
+    }
+
+    .tarjeta-habilidad {
+        position: static;
+        width: auto;
+        padding: 3px 0;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        background: none;
+        color: #000000;
+        border: none;
+        box-shadow: none;
+        text-align: left;
+    }
+
+    .tarjeta-habilidad h3 {
+        display: inline;
+        color: #000000;
+        font-size: 1rem;
+        margin: 0 0 0 8px;
+    }
+
+    .tarjeta-habilidad p {
+        color: #000000;
+    }
+
+    .tipo.tecnica,
+    .tipo.blanda {
+        background: none;
+        color: #000000;
+        border: 1px solid #000000;
+    }
+
+    .proyecto {
+        background: none;
+        border-color: #999999;
+        break-inside: avoid;
+    }
+
+    .tags li {
+        background: none;
+        color: #000000;
+        border: 1px solid #999999;
+    }
+
+    .enlace-proyecto {
+        color: #000000;
+    }
+
+    footer {
+        background: none;
+        color: #000000;
+        padding: 10px 0 0;
+    }
+
+    footer a {
+        background: none;
+        color: #000000;
+        padding: 0;
+        margin: 0 6px 0 0;
+    }
+
+    /* Muestra la dirección de los enlaces web al imprimir */
+    footer a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 9pt;
+    }
+}

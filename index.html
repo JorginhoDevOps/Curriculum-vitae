@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Vida - Jorge Armando Moreno Vargas</title>
+
+    <!-- Descripción para buscadores -->
+    <meta name="description" content="Hoja de vida web de Jorge Armando Moreno Vargas, estudiante de Ingeniería de Sistemas en Santa Cruz, Bolivia: experiencia, formación, habilidades y proyectos.">
+    <meta name="theme-color" content="#3b1d8f">
+    <!-- Favicon circular (icono de la pestaña): favicon.png es la foto recortada en círculo con fondo transparente -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="Foto.png">
+
+    <!-- Vista previa al compartir el link (WhatsApp, LinkedIn, Facebook).
+         IMPORTANTE: cambia TU-PROYECTO por el nombre real de tu proyecto en Vercel.
+         og:image necesita una dirección completa, no sirve "Foto.png" a secas. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jorge Armando Moreno Vargas - Hoja de Vida">
+    <meta property="og:description" content="Estudiante de Ingeniería de Sistemas. Experiencia, habilidades y proyectos.">
+    <meta property="og:image" content="https://TU-PROYECTO.vercel.app/Foto.png">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Fuente: preconnect adelanta la conexión y evita bloquear la carga (antes era @import) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Define el tema ANTES de pintar la página, para que no parpadee de claro a oscuro -->
+    <script>
+        (function () {
+            var tema = null;
+            try { tema = localStorage.getItem('tema'); } catch (e) { }
+            if (tema !== 'claro' && tema !== 'oscuro') {
+                tema = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'oscuro' : 'claro';
+            }
+            document.documentElement.setAttribute('data-tema', tema);
+        })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <button id="btn-tema" class="btn-tema" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false" title="Cambiar tema"><span aria-hidden="true">&#9790;</span></button>
+        <img src="Foto.png" alt="Foto de perfil de Jorge" class="foto-perfil" width="145" height="145">
+        <h1>Jorge Armando Moreno Vargas</h1>
+        <p class="titulo-profesional">Estudiante de Ingeniería de Sistemas</p>
+        <p class="contacto">
+            jorge.moreno@pkfbolivia.com | +591 67851204 | Santa Cruz, Bolivia
+        </p>
+        <p class="acciones">
+            <a class="btn-whatsapp" href="https://wa.me/59167851204?text=Hola%20Jorge%2C%20vi%20tu%20hoja%20de%20vida%20web%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </p>
+    </header>
+
+    <main>
+        <section id="perfil">
+            <h2>Perfil Profesional</h2>
+            <p>
+                Estudiante de Ingeniería de Sistemas en la UPDS con amplia experiencia en gestión administrativa y trámites. Apasionado por la tecnología, el desarrollo de software y la automatización de procesos para resolver problemas reales.
+            </p>
+        </section>
+
+        <section id="experiencia">
+            <h2>Experiencia Laboral</h2>
+            <ul>
+                <li>
+                    <strong>Actualidad:</strong> GDCON — Gestión operativa y soporte en trámites.
+                </li>
+                <li>
+                    <strong>2010 – 2021:</strong> Imcruz — Gestión y seguimiento de trámites vehiculares y documentación.
+                </li>
+                <li>
+                    <strong>2008 – 2010:</strong> Servitrámites Bolivia — Gestión de trámites y atención administrativa.
+                </li>
+            </ul>
+        </section>
+
+        <section id="formacion">
+            <h2>Formación Académica</h2>
+            <ul>
+                <li>
+                    <strong>En curso:</strong> Ingeniería de Sistemas — Universidad Privada Domingo Savio (UPDS).
+                </li>
+                <li>
+                    <strong>En curso:</strong> Inglés (Módulo 5) — Academia de Idiomas (ADI - UPDS).
+                </li>
+                <li>
+                    <strong>2003:</strong> Bachiller en Humanidades.
+                </li>
+            </ul>
+        </section>
+
+        <section id="idiomas">
+            <h2>Idiomas</h2>
+            <ul>
+                <li><strong>Español:</strong> Nativo.</li>
+                <li><strong>Inglés:</strong> En curso (Módulo 5 — ADI UPDS).</li>
+            </ul>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+
+            <!-- Filtro: el JS lee data-filtro y muestra solo ese tipo de tarjetas -->
+            <div class="filtros" role="group" aria-label="Filtrar habilidades por tipo">
+                <button type="button" class="chip activo" data-filtro="todas" aria-pressed="true">Todas</button>
+                <button type="button" class="chip" data-filtro="tecnica" aria-pressed="false">Técnicas</button>
+                <button type="button" class="chip" data-filtro="blanda" aria-pressed="false">Blandas</button>
+            </div>
+
+            <!-- tabindex="0": se puede enfocar con Tab y manejar con las flechas del teclado -->
+            <div class="carrusel-contenedor" tabindex="0" role="region" aria-roledescription="carrusel"
+                aria-label="Carrusel de habilidades. Con este elemento enfocado, usa las flechas izquierda y derecha para navegar.">
+                <div class="carrusel-pista">
+                    <div class="tarjeta-habilidad" data-tipo="tecnica">
+                        <span class="tipo tecnica">Técnica</span>
+                        <h3>HTML5 y CSS3</h3>
+                        <p>Maquetación semántica, Flexbox, diseño responsivo y efectos visuales.</p>
+                    </div>
+                    <div class="tarjeta-habilidad" data-tipo="tecnica">
+                        <span class="tipo tecnica">Técnica</span>
+                        <h3>C# / .NET</h3>
+                        <p>Desarrollo de aplicaciones de escritorio en Windows Forms.</p>
+                    </div>
+                    <div class="tarjeta-habilidad" data-tipo="tecnica">
+                        <span class="tipo tecnica">Técnica</span>
+                        <h3>Excel VBA</h3>
+                        <p>Macros y automatización de reportes y flujos administrativos.</p>
+                    </div>
+                    <div class="tarjeta-habilidad" data-tipo="tecnica">
+                        <span class="tipo tecnica">Técnica</span>
+                        <h3>Git y GitHub</h3>
+                        <p>Control de versiones, repositorios y despliegue web.</p>
+                    </div>
+                    <div class="tarjeta-habilidad" data-tipo="tecnica">
+                        <span class="tipo tecnica">Técnica</span>
+                        <h3>Servidores</h3>
+                        <p>Virtualización en VirtualBox y administración de entornos Windows Server.</p>
+                    </div>
+                    <div class="tarjeta-habilidad" data-tipo="blanda">
+                        <span class="tipo blanda">Blanda</span>
+                        <h3>Trabajo en equipo</h3>
+                        <p>Colaboración constante en proyectos académicos y operativos.</p>
+                    </div>
+                    <div class="tarjeta-habilidad" data-tipo="blanda">
+                        <span class="tipo blanda">Blanda</span>
+                        <h3>Comunicación</h3>
+                        <p>Atención a clientes, coordinación y presentación de proyectos.</p>
+                    </div>
+                </div>
+
+                <div class="carrusel-controles">
+                    <button id="btn-anterior" type="button" aria-label="Habilidad anterior">&#8592;</button>
+                    <button id="btn-pausa" class="btn-pausa" type="button" aria-label="Pausar rotación automática">&#10074;&#10074;</button>
+                    <button id="btn-siguiente" type="button" aria-label="Siguiente habilidad">&#8594;</button>
+                </div>
+
+                <!-- Los puntitos los crea el JavaScript según las tarjetas visibles -->
+                <div class="carrusel-puntos" id="puntos"></div>
+
+                <!-- Anuncia a lectores de pantalla qué habilidad está al centro -->
+                <p class="solo-lector" id="anuncio" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+            <div class="proyectos-grid">
+                <!-- TODO: cambia cada href por el enlace de su repositorio (ahora apuntan a tu perfil) -->
+                <article class="proyecto">
+                    <h3>Hoja de Vida Web</h3>
+                    <p>Página personal con HTML5 semántico, CSS3 y JavaScript: carrusel de habilidades, modo oscuro y versión imprimible.</p>
+                    <ul class="tags">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <a class="enlace-proyecto" href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener">Ver en GitHub &rarr;</a>
+                </article>
+
+                <article class="proyecto">
+                    <h3>Sistema de Gestión de Trámites</h3>
+                    <p>Aplicación de escritorio en Windows Forms para control de registros y generación de reportes.</p>
+                    <ul class="tags">
+                        <li>C#</li>
+                        <li>.NET</li>
+                        <li>Windows Forms</li>
+                    </ul>
+                    <a class="enlace-proyecto" href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener">Ver en GitHub &rarr;</a>
+                </article>
+
+                <article class="proyecto">
+                    <h3>Automatización de Reportes</h3>
+                    <p>Macros para agilizar el control y envío diario de listados administrativos.</p>
+                    <ul class="tags">
+                        <li>Excel</li>
+                        <li>VBA</li>
+                    </ul>
+                    <a class="enlace-proyecto" href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener">Ver en GitHub &rarr;</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Jorge Armando Moreno Vargas. Todos los derechos reservados.</p>
+        <p>
+            <a href="mailto:jorge.moreno@pkfbolivia.com">Enviar correo</a>
+            <a href="https://wa.me/59167851204" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ¿La persona pidió menos animaciones en su sistema? (accesibilidad)
+            var reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* =====================================================
+               1. MODO OSCURO
+               El tema inicial ya lo puso el script del <head>.
+               Aquí solo se maneja el botón y se recuerda la elección.
+               ===================================================== */
+            var html = document.documentElement;
+            var btnTema = document.getElementById('btn-tema');
+
+            function sincronizarBotonTema() {
+                var oscuro = html.getAttribute('data-tema') === 'oscuro';
+                btnTema.setAttribute('aria-pressed', String(oscuro));
+                btnTema.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+                btnTema.firstElementChild.textContent = oscuro ? '☀' : '☾'; // sol / luna
+            }
+
+            btnTema.addEventListener('click', function () {
+                var nuevo = html.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
+                html.setAttribute('data-tema', nuevo);
+                try { localStorage.setItem('tema', nuevo); } catch (e) { }
+                sincronizarBotonTema();
+            });
+
+            sincronizarBotonTema();
+
+            /* =====================================================
+               2. CARRUSEL
+               ===================================================== */
+            var contenedor = document.querySelector('.carrusel-contenedor');
+            var pista = contenedor.querySelector('.carrusel-pista');
+            var todas = Array.prototype.slice.call(pista.querySelectorAll('.tarjeta-habilidad'));
+            var btnAnterior = document.getElementById('btn-anterior');
+            var btnSiguiente = document.getElementById('btn-siguiente');
+            var btnPausa = document.getElementById('btn-pausa');
+            var contPuntos = document.getElementById('puntos');
+            var anuncio = document.getElementById('anuncio');
+            var chips = document.querySelectorAll('.chip');
+
+            var visibles = todas.slice();   // tarjetas que pasan el filtro actual
+            var indice = 0;                 // posición dentro de "visibles"
+            var temporizador = null;
+            var pausadoPorUsuario = reducirMovimiento; // si prefiere menos movimiento, arranca en pausa
+            var sobreMouse = false;
+            var conFocoTeclado = false;
+
+            // Reparte las clases activa / anterior / siguiente
+            function pintar(anunciar) {
+                var total = visibles.length;
+
+                todas.forEach(function (t) {
+                    t.classList.remove('activa', 'anterior', 'siguiente');
+                });
+
+                visibles[indice].classList.add('activa');
+                if (total >= 2) { visibles[(indice + 1) % total].classList.add('siguiente'); }
+                if (total >= 3) { visibles[(indice - 1 + total) % total].classList.add('anterior'); }
+
+                todas.forEach(function (t) {
+                    t.setAttribute('aria-hidden', t.classList.contains('activa') ? 'false' : 'true');
+                });
+
+                var puntos = contPuntos.children;
+                for (var i = 0; i < puntos.length; i++) {
+                    puntos[i].classList.toggle('activo', i === indice);
+                    if (i === indice) { puntos[i].setAttribute('aria-current', 'true'); }
+                    else { puntos[i].removeAttribute('aria-current'); }
+                }
+
+                if (anunciar) {
+                    anuncio.textContent = 'Habilidad ' + (indice + 1) + ' de ' + total + ': ' +
+                        visibles[indice].querySelector('h3').textContent;
+                }
+            }
+
+            // Ir a una posición (el % hace que de la última vuelva a la primera)
+            function ir(nuevo, porUsuario) {
+                var total = visibles.length;
+                indice = ((nuevo % total) + total) % total;
+                pintar(porUsuario);
+                if (porUsuario) { iniciarAutoplay(); } // reinicia la cuenta de 5 segundos
+            }
+
+            // ---- Autoplay ----
+            function detenerAutoplay() {
+                if (temporizador) { clearInterval(temporizador); temporizador = null; }
+            }
+
+            function iniciarAutoplay() {
+                detenerAutoplay();
+                if (pausadoPorUsuario || sobreMouse || conFocoTeclado || document.hidden || visibles.length < 2) { return; }
+                temporizador = setInterval(function () { ir(indice + 1, false); }, 5000);
+            }
+
+            function actualizarBotonPausa() {
+                if (pausadoPorUsuario) {
+                    btnPausa.innerHTML = '&#9654;';
+                    btnPausa.setAttribute('aria-label', 'Reanudar rotación automática');
+                } else {
+                    btnPausa.innerHTML = '&#10074;&#10074;';
+                    btnPausa.setAttribute('aria-label', 'Pausar rotación automática');
+                }
+            }
+
+            btnPausa.addEventListener('click', function () {
+                pausadoPorUsuario = !pausadoPorUsuario;
+                actualizarBotonPausa();
+                iniciarAutoplay();
+            });
+
+            // Se pausa mientras el mouse está encima (solo mouse, no el toque del dedo)
+            contenedor.addEventListener('pointerenter', function (e) {
+                if (e.pointerType === 'mouse') { sobreMouse = true; iniciarAutoplay(); }
+            });
+            contenedor.addEventListener('pointerleave', function (e) {
+                if (e.pointerType === 'mouse') { sobreMouse = false; iniciarAutoplay(); }
+            });
+
+            // Se pausa si navegas con Tab dentro del carrusel
+            contenedor.addEventListener('focusin', function (e) {
+                if (e.target.matches(':focus-visible')) { conFocoTeclado = true; iniciarAutoplay(); }
+            });
+            contenedor.addEventListener('focusout', function (e) {
+                if (!contenedor.contains(e.relatedTarget)) { conFocoTeclado = false; iniciarAutoplay(); }
+            });
+
+            // Se pausa si cambias de pestaña
+            document.addEventListener('visibilitychange', iniciarAutoplay);
+
+            // ---- Controles ----
+            btnSiguiente.addEventListener('click', function () { ir(indice + 1, true); });
+            btnAnterior.addEventListener('click', function () { ir(indice - 1, true); });
+
+            // Clic en una tarjeta del costado: pasa al centro
+            todas.forEach(function (tarjeta) {
+                tarjeta.addEventListener('click', function () {
+                    var i = visibles.indexOf(tarjeta);
+                    if (i !== -1 && i !== indice) { ir(i, true); }
+                });
+            });
+
+            // Teclado: flechas izquierda y derecha
+            contenedor.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') { e.preventDefault(); ir(indice + 1, true); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(indice - 1, true); }
+            });
+
+            // Celular: deslizar el dedo
+            var inicioX = null;
+            pista.addEventListener('touchstart', function (e) {
+                inicioX = e.touches[0].clientX;
+            }, { passive: true });
+            pista.addEventListener('touchend', function (e) {
+                if (inicioX === null) { return; }
+                var dx = e.changedTouches[0].clientX - inicioX;
+                inicioX = null;
+                if (Math.abs(dx) > 40) { ir(indice + (dx < 0 ? 1 : -1), true); }
+            }, { passive: true });
+
+            // ---- Puntitos ----
+            function construirPuntos() {
+                contPuntos.innerHTML = '';
+                if (visibles.length < 2) { return; }
+                visibles.forEach(function (tarjeta, i) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'punto';
+                    b.setAttribute('aria-label', 'Ir a la habilidad ' + (i + 1) + ': ' + tarjeta.querySelector('h3').textContent);
+                    b.addEventListener('click', function () { ir(i, true); });
+                    contPuntos.appendChild(b);
+                });
+            }
+
+            // ---- Filtro Todas / Técnicas / Blandas ----
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    var filtro = chip.getAttribute('data-filtro');
+
+                    chips.forEach(function (c) {
+                        var activo = (c === chip);
+                        c.classList.toggle('activo', activo);
+                        c.setAttribute('aria-pressed', String(activo));
+                    });
+
+                    visibles = (filtro === 'todas')
+                        ? todas.slice()
+                        : todas.filter(function (t) { return t.getAttribute('data-tipo') === filtro; });
+
+                    indice = 0;
+                    construirPuntos();
+                    pintar(true);
+                    iniciarAutoplay();
+                });
+            });
+
+            // ---- Altura de la pista = tarjeta más alta (así el texto nunca se corta) ----
+            function ajustarAltura() {
+                var max = 0;
+                todas.forEach(function (t) { max = Math.max(max, t.offsetHeight); });
+                pista.style.height = (max + 24) + 'px';
+            }
+            window.addEventListener('resize', ajustarAltura);
+            if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajustarAltura); }
+
+            /* =====================================================
+               3. APARICIÓN DE SECCIONES AL HACER SCROLL
+               (si no hay JavaScript, las secciones se ven normales)
+               ===================================================== */
+            if (!reducirMovimiento && 'IntersectionObserver' in window) {
+                var observador = new IntersectionObserver(function (entradas) {
+                    entradas.forEach(function (entrada) {
+                        if (entrada.isIntersecting) {
+                            entrada.target.classList.remove('oculta');
+                            observador.unobserve(entrada.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                document.querySelectorAll('main section').forEach(function (seccion) {
+                    seccion.classList.add('oculta');
+                    observador.observe(seccion);
+                });
+            }
+
+            /* ---- Arranque ---- */
+            construirPuntos();
+            pintar(false);
+            actualizarBotonPausa();
+            ajustarAltura();
+            iniciarAutoplay();
+        })();
+    </script>
+</body>
+
+</html>
